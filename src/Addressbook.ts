@@ -1,5 +1,5 @@
 import {Contact} from "./contact";
-class Addressbook{
+export class Addressbook{
     contacts:Contact[]=[];
 
     addContact(contact:Contact):void{

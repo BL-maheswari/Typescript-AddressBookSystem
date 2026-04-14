@@ -1,0 +1,27 @@
+{
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2"
+  },
+  "name": "addressbooksystem",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies": {
+    "undici-types": "^7.19.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BL-maheswari/Typescript-AddressBookSystem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BL-maheswari/Typescript-AddressBookSystem/issues"
+  },
+  "homepage": "https://github.com/BL-maheswari/Typescript-AddressBookSystem#readme"
+}
