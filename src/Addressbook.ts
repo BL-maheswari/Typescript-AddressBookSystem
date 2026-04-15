@@ -54,4 +54,34 @@ searchByCityOrState(value: string): Contact[] {
       c.state.toLowerCase() === value.toLowerCase()
   );
 }
+viewByCity(): Map<string, Contact[]> {
+  const cityMap = new Map<string, Contact[]>();
+
+  this.contacts.forEach(c => {
+    const city = c.city;
+
+    if (!cityMap.has(city)) {
+      cityMap.set(city, []);
+    }
+
+    cityMap.get(city)?.push(c);
+  });
+
+  return cityMap;
+}
+viewByState(): Map<string, Contact[]> {
+  const stateMap = new Map<string, Contact[]>();
+
+  this.contacts.forEach(c => {
+    const state = c.state;
+
+    if (!stateMap.has(state)) {
+      stateMap.set(state, []);
+    }
+
+    stateMap.get(state)?.push(c);
+  });
+
+  return stateMap;
+}
 }

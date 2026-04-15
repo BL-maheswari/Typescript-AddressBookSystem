@@ -65,11 +65,7 @@ async function main() {
     console.log(`\nAddress Book: ${name}`);
     book.displayContacts();
   });
-
-
-  
 }
-
 main();
 async function searchAcrossBooks() {
   const searchValue = await ask("\nEnter City or State to search: ");
@@ -89,5 +85,37 @@ async function searchAcrossBooks() {
   if (!found) {
     console.log("No contacts found!");
   }
+  
+function viewPersonsByCity() {
+  console.log("\n--- Persons by City ---");
+
+  addressBooks.forEach((book, name) => {
+    const cityMap = book.viewByCity();
+
+    console.log(`\nAddress Book: ${name}`);
+
+    cityMap.forEach((contacts, city) => {
+      console.log(`City: ${city}`);
+      contacts.forEach(c => c.display());
+    });
+  });
+}
+
+function viewPersonsByState() {
+  console.log("\n--- Persons by State ---");
+
+  addressBooks.forEach((book, name) => {
+    const stateMap = book.viewByState();
+
+    console.log(`\nAddress Book: ${name}`);
+
+    stateMap.forEach((contacts, state) => {
+      console.log(`State: ${state}`);
+      contacts.forEach(c => c.display());
+    });
+  });
+}
+viewPersonsByCity();
+viewPersonsByState();
   rl.close();
 }
