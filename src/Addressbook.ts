@@ -47,4 +47,11 @@ deleteContact(name: string): void {
     console.log("Contact not found!");
   }
 }
+searchByCityOrState(value: string): Contact[] {
+  return this.contacts.filter(
+    c =>
+      c.city.toLowerCase() === value.toLowerCase() ||
+      c.state.toLowerCase() === value.toLowerCase()
+  );
+}
 }

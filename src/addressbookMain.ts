@@ -66,7 +66,28 @@ async function main() {
     book.displayContacts();
   });
 
-  rl.close();
+
+  
 }
 
 main();
+async function searchAcrossBooks() {
+  const searchValue = await ask("\nEnter City or State to search: ");
+
+  let found = false;
+
+  addressBooks.forEach((book, name) => {
+    const results = book.searchByCityOrState(searchValue);
+
+    if (results.length > 0) {
+      console.log(`\nAddress Book: ${name}`);
+      results.forEach(c => c.display());
+      found = true;
+    }
+  });
+
+  if (!found) {
+    console.log("No contacts found!");
+  }
+  rl.close();
+}
