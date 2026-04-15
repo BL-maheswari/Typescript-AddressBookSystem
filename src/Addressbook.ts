@@ -2,10 +2,19 @@ import {Contact} from "./contact";
 export class Addressbook{
     contacts:Contact[]=[];
 
-    addContact(contact:Contact):void{
-        this.contacts.push(contact);
-        console.log("contact added successfully");
-    }
+    addContact(contact: Contact): void {
+
+  
+  const isDuplicate = this.contacts.find(c => c.equals(contact));
+
+  if (isDuplicate) {
+    console.log("Duplicate contact! Cannot add.");
+    return;
+  }
+
+  this.contacts.push(contact);
+  console.log("Contact added successfully!");
+}
 
     editContact(name: string, updatedData: Partial<Contact>): void {
     const contact = this.contacts.find(

@@ -27,14 +27,14 @@ export class Contact{
     return `${this.firstName} ${this.lastname}`;
   }
 
+  equals(other: Contact): boolean {
+    return (
+      this.firstName.toLowerCase() === other.firstName.toLowerCase() &&
+      this.lastname.toLowerCase() === other.lastname.toLowerCase()
+    );
+  }
   display(): void {
-    console.log(`Name: ${this.firstName} ${this.lastname}`);
-    console.log(`Address: ${this.address}`);
-    console.log(`City: ${this.city}`);
-    console.log(`State: ${this.state}`);
-    console.log(`Zip: ${this.zip}`);
-    console.log(`Phone: ${this.phonenumber}`);
-    console.log(`Email: ${this.email}`);
+    console.log(`${this.firstName} ${this.lastname} - ${this.city}`);
   }
 
 }
