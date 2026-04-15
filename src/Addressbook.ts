@@ -84,4 +84,26 @@ viewByState(): Map<string, Contact[]> {
 
   return stateMap;
 }
+countByCity(): Map<string, number> {
+  const cityCount = new Map<string, number>();
+
+  this.contacts.forEach(c => {
+    const city = c.city;
+
+    cityCount.set(city, (cityCount.get(city) || 0) + 1);
+  });
+
+  return cityCount;
+}
+countByState(): Map<string, number> {
+  const stateCount = new Map<string, number>();
+
+  this.contacts.forEach(c => {
+    const state = c.state;
+
+    stateCount.set(state, (stateCount.get(state) || 0) + 1);
+  });
+
+  return stateCount;
+}
 }

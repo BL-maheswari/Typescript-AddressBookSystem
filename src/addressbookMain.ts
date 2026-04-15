@@ -117,5 +117,33 @@ function viewPersonsByState() {
 }
 viewPersonsByCity();
 viewPersonsByState();
+function countPersonsByCity() {
+  console.log("\n--- Count by City ---");
+
+  addressBooks.forEach((book, name) => {
+    const cityCount = book.countByCity();
+
+    console.log(`\nAddress Book: ${name}`);
+
+    cityCount.forEach((count, city) => {
+      console.log(`${city}: ${count}`);
+    });
+  });
+}
+function countPersonsByState() {
+  console.log("\n--- Count by State ---");
+
+  addressBooks.forEach((book, name) => {
+    const stateCount = book.countByState();
+
+    console.log(`\nAddress Book: ${name}`);
+
+    stateCount.forEach((count, state) => {
+      console.log(`${state}: ${count}`);
+    });
+  });
+}
+countPersonsByCity();
+countPersonsByState();
   rl.close();
 }
