@@ -23,5 +23,18 @@ export class Contact{
     this.email=email;
 
  }
+  getFullName(): string {
+    return `${this.firstName} ${this.lastname}`;
+  }
+
+  display(): void {
+    console.log(`Name: ${this.firstName} ${this.lastname}`);
+    console.log(`Address: ${this.address}`);
+    console.log(`City: ${this.city}`);
+    console.log(`State: ${this.state}`);
+    console.log(`Zip: ${this.zip}`);
+    console.log(`Phone: ${this.phonenumber}`);
+    console.log(`Email: ${this.email}`);
+  }
 
 }

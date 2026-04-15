@@ -6,4 +6,23 @@ export class Addressbook{
         this.contacts.push(contact);
         console.log("contact added successfully");
     }
+
+    editContact(name: string, updatedData: Partial<Contact>): void {
+    const contact = this.contacts.find(
+      c => c.getFullName().toLowerCase() === name.toLowerCase()
+    );
+
+    if (!contact) {
+      console.log("Contact not found!");
+      return;
+    }
+    Object.assign(contact, updatedData);
+    console.log("Contact updated successfully!");
+  }
+  displayContacts(): void {
+    this.contacts.forEach(c => {
+      console.log("------------");
+      c.display();
+    });
+}
 }

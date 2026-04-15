@@ -3,32 +3,40 @@ import { Contact } from "./contact";
 import * as readline from "readline";
 
 const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
+  input: process.stdin,
+  output: process.stdout
 });
 
 const addressBook = new Addressbook();
 
-rl.question("Enter First Name: ", (firstName) => {
-rl.question("Enter Last Name: ", (lastName) => {
-rl.question("Enter Address: ", (address) => {
-rl.question("Enter City: ", (city) => {
-rl.question("Enter State: ", (state) => {
-rl.question("Enter Zip: ", (zip) => {
-rl.question("Enter Phone Number: ", (phoneNumber) => {
-rl.question("Enter Email: ", (email) => {
 
-                                
-const contact = new Contact(firstName,lastName,address,city,state,zip,phoneNumber,email);
+function ask(question: string): Promise<string> {
+  return new Promise(resolve => rl.question(question, ans => resolve(ans)));
+}
 
-addressBook.addContact(contact);
+async function main() {
+  console.log("Welcome to Address Book Program");
 
-rl.close();
-                         });
-                        });
-                    });
-                });
-            });
-        });
-    });
-});
+ addressBook.addContact(
+    new Contact("Mahi", "K", "Street1", "Chennai", "TN", "600001", "9999999999", "mahi@gmail.com")
+  );
+
+const name = await ask("Enter full name to edit: ");
+
+ 
+  const newCity = await ask("Enter new city: ");
+  const newPhone = await ask("Enter new phone: ");
+
+  
+  addressBook.editContact(name, {
+    city: newCity,
+    phonenumber: newPhone
+  });
+
+  console.log("\nUpdated Contacts:");
+  addressBook.displayContacts();
+
+  rl.close();
+}
+
+main();
