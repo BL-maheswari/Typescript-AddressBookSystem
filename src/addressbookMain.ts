@@ -17,26 +17,39 @@ function ask(question: string): Promise<string> {
 async function main() {
   console.log("Welcome to Address Book Program");
 
- addressBook.addContact(
-    new Contact("Mahi", "K", "Street1", "Chennai", "TN", "600001", "9999999999", "mahi@gmail.com")
-  );
 
-const name = await ask("Enter full name to edit: ");
-
+  let choice: string;
  
-  const newCity = await ask("Enter new city: ");
-  const newPhone = await ask("Enter new phone: ");
+do {
+    console.log("\nEnter Contact Details:");
 
-  
-  addressBook.editContact(name, {
-    city: newCity,
-    phonenumber: newPhone
-  });
+    const firstName = await ask("First Name: ");
+    const lastName = await ask("Last Name: ");
+    const address = await ask("Address: ");
+    const city = await ask("City: ");
+    const state = await ask("State: ");
+    const zip = await ask("Zip: ");
+    const phone = await ask("Phone: ");
+    const email = await ask("Email: ");
 
-const nameToDelete = await ask("Enter full name to delete: ");
-addressBook.deleteContact(nameToDelete);
+    const contact = new Contact(
+      firstName,
+      lastName,
+      address,
+      city,
+      state,
+      zip,
+      phone,
+      email
+    );
 
-  console.log("\nUpdated Contacts:");
+     addressBook.addContact(contact);
+
+    choice = await ask("\nDo you want to add another contact? (yes/no): ");
+
+  } while (choice.toLowerCase() === "yes");
+
+  console.log("\nAll Contacts:");
   addressBook.displayContacts();
 
   rl.close();
