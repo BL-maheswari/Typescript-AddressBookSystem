@@ -33,6 +33,9 @@ const name = await ask("Enter full name to edit: ");
     phonenumber: newPhone
   });
 
+const nameToDelete = await ask("Enter full name to delete: ");
+addressBook.deleteContact(nameToDelete);
+
   console.log("\nUpdated Contacts:");
   addressBook.displayContacts();
 

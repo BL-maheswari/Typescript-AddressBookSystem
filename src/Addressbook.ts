@@ -25,4 +25,17 @@ export class Addressbook{
       c.display();
     });
 }
+deleteContact(name: string): void {
+  const initialLength = this.contacts.length;
+
+  this.contacts = this.contacts.filter(
+    c => c.getFullName().toLowerCase() !== name.toLowerCase()
+  );
+
+  if (this.contacts.length < initialLength) {
+    console.log("Contact deleted successfully!");
+  } else {
+    console.log("Contact not found!");
+  }
+}
 }
