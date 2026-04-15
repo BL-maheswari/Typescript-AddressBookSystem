@@ -6,9 +6,7 @@ const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
 });
-
-const addressBook = new Addressbook();
-
+const addressBooks = new Map<string, Addressbook>();
 
 function ask(question: string): Promise<string> {
   return new Promise(resolve => rl.question(question, ans => resolve(ans)));
@@ -17,10 +15,20 @@ function ask(question: string): Promise<string> {
 async function main() {
   console.log("Welcome to Address Book Program");
 
-
   let choice: string;
- 
-do {
+
+  do {
+    const bookName = await ask("\nEnter Address Book Name: ");
+
+   
+    let book = addressBooks.get(bookName);
+
+    if (!book) {
+      book = new Addressbook();
+      addressBooks.set(bookName, book);
+      console.log("New Address Book created!");
+    }
+
     console.log("\nEnter Contact Details:");
 
     const firstName = await ask("First Name: ");
@@ -43,14 +51,20 @@ do {
       email
     );
 
-     addressBook.addContact(contact);
+  
+    book.addContact(contact);
 
-    choice = await ask("\nDo you want to add another contact? (yes/no): ");
+    choice = await ask("\nAdd more contacts? (yes/no): ");
 
   } while (choice.toLowerCase() === "yes");
 
-  console.log("\nAll Contacts:");
-  addressBook.displayContacts();
+ 
+  console.log("\nAll Address Books:");
+
+  addressBooks.forEach((book, name) => {
+    console.log(`\nAddress Book: ${name}`);
+    book.displayContacts();
+  });
 
   rl.close();
 }
